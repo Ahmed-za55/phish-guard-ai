@@ -8,7 +8,7 @@ Phishing campaigns get around blocklists within minutes by using algorithmically
 - **Repository:** https://github.com/Ahmed-za55/phish-guard-ai
 
 ## What it does
-PhishGuard AI analyzes **text messages**, **screenshots**, and **raw `.eml` emails** without executing attachments or visiting links, and returns a 0-100 risk score in which every point is itemized.
+PhishGuard AI analyzes **links & domains**, **text messages**, and **raw `.eml` emails** without executing attachments or visiting links, and returns a 0-100 risk score in which every point is itemized.
 
 1. **Trained domain classifier (new):** a logistic-regression model on character n-grams and domain features, evaluated on domains it never saw during training (results below). Exposed as `POST /api/v1/detect` with a small web UI.
 2. **Information-theoretic URL telemetry:** Shannon entropy of URLs and hostnames to flag obfuscated or DGA-style hosts.

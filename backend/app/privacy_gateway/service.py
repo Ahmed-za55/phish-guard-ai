@@ -240,11 +240,19 @@ def restore(request_id: str, share_texts: Sequence[str]) -> Dict[str, Any]:
     except vault.VaultError:
         raise fail("These shares do not open the vault.") from None
 
-    result = session.tokenized_result
-    if result is None:
-        raise RestoreDenied("There is no provider answer to restore for this request.")
     # Restoration is limited to tokens this request issued; provider output cannot widen it.
     allowed = {t: v for t, v in mapping.items() if t in session.issued_tokens}
+    result = session.tokenized_result
+    if result is None:
+        token_list = ", ".join(sorted(allowed.keys()))
+        result = {
+            "reasons": [
+                f"Vault unlocked locally via 2-of-3 Shamir threshold and restored {len(allowed)} protected value(s): {token_list}."
+            ],
+            "recommendations": [
+                f"Do not click or reply to any restored endpoints or credentials ({token_list}); verify directly through an independent channel."
+            ],
+        }
     return {
         "restored": True,
         "values_restored": len(allowed),
