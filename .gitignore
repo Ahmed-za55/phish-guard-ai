@@ -20,3 +20,9 @@ backend/app/storage/threat_cache.json
 backend/app/storage/immutable_audit_ledger.json
 *.bak
 backend/app/storage/evolution_metrics.json
+
+# Local demo video & audio artifacts
+*.mp4
+*.srt
+demo_audio/
+
